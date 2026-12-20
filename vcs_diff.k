@@ -1,7 +1,7 @@
 namespace vcs_diff;
 
 import std;
-import .internal.core;
+import .internal.vcs_diff_core;
 
 struct DiffStats {
     ok:        bool = false,
@@ -29,7 +29,7 @@ fn compare_lines(a: const i64[:], b: const i64[:]) -> DiffStats {
             if a[i] == b[j] {
                 dp[cur] = dp[i * cols + j] + 1;
             } else {
-                dp[cur] = core::max2(dp[i * cols + (j + 1)], dp[(i + 1) * cols + j]);
+                dp[cur] = vcs_diff_core::max2(dp[i * cols + (j + 1)], dp[(i + 1) * cols + j]);
             }
         }
     }

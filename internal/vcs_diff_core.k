@@ -1,4 +1,4 @@
-namespace core;
+namespace vcs_diff_core;
 
 import std;
 
