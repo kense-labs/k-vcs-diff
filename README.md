@@ -1,6 +1,6 @@
 # k-vcs-diff
 
-K0923 · 行级差异 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0923 · 行级差异 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 行级差异计算引擎，基于最长公共子序列（LCS）动态规划计算两版本行序列的相同行、新增行与删除行数量。
 
@@ -11,7 +11,7 @@ K0923 · 行级差异 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import vcs_diff;`：
 
 ```sh
-k add kense-labs/k-vcs-diff --version "^0.1.0"
+k add kense-labs/k-vcs-diff --version "^0.1.1"
 k lock
 k audit
 ```
