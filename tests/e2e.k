@@ -11,5 +11,6 @@ fn main() {
     let e = vcs_diff::compare_lines(big[..], b[..]);
     assert(!e.ok && e.rc == 1);
     assert(vcs_diff::diff_diagnostic(e.rc) == "line_sequence_too_large");
+    assert(vcs_diff::diff_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
