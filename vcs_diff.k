@@ -11,13 +11,13 @@ struct DiffStats {
     deleted:   i64  = 0,
 }
 
-fn diff_diagnostic(rc: i64) -> const u8[:] {
+inline fn diff_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "line_sequence_too_large"; }
     return "unknown_error";
 }
 
-fn compare_lines(a: const i64[:], b: const i64[:]) -> DiffStats {
+inline fn compare_lines(a: const i64[:], b: const i64[:]) -> DiffStats {
     if a.len > 8 || b.len > 8 {
         return DiffStats { ok: false, rc: 1, .. };
     }
@@ -27,13 +27,13 @@ fn compare_lines(a: const i64[:], b: const i64[:]) -> DiffStats {
         for j in 0..b.len {
             let cur = (i + 1) * cols + (j + 1);
             if a[i] == b[j] {
-                dp[cur] = dp[i * cols + j] + 1;
+                dp[vcs_diff_core::_k_idx(cur, 81)] = dp[vcs_diff_core::_k_idx(i * cols + j, 81)] + 1;
             } else {
-                dp[cur] = vcs_diff_core::max2(dp[i * cols + (j + 1)], dp[(i + 1) * cols + j]);
+                dp[vcs_diff_core::_k_idx(cur, 81)] = vcs_diff_core::max2(dp[vcs_diff_core::_k_idx(i * cols + (j + 1), 81)], dp[vcs_diff_core::_k_idx((i + 1) * cols + j, 81)]);
             }
         }
     }
-    let lcs = dp[a.len * cols + b.len];
+    let lcs = dp[vcs_diff_core::_k_idx(a.len * cols + b.len, 81)];
     return DiffStats {
         ok:        true,
         rc:        0,
